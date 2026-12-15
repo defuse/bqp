@@ -6,6 +6,9 @@
   permalinks and Disqus identifiers. Ask before changing public URLs or behavior.
 - Commit the generated production site in `www/`. The server checks out
   `master` and pulls with `--ff-only`. Keep the server script unchanged.
+- Keep both existing draft URLs published for now. The drafts directory
+  is public. Remove the six duplicate numbered index and author pages
+  (numbers 2 through 4). Keep the unnumbered pages.
 - Use a Python virtual environment, pinned requirements and the two render
   scripts in `blog-source/`. Keep previews separate from production and
   disable analytics and comments in previews.
