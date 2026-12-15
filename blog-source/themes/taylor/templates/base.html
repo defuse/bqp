@@ -1,33 +1,32 @@
 <!DOCTYPE html>
 <html lang="{{ DEFAULT_LANG }}">
 <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     {% block head %}
     <title>{% block title %}{{ SITENAME }}{% endblock title %}</title>
 
     <link rel="stylesheet" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/{{ CSS_FILE }}" />
     <link rel="icon" href="/theme/images/favicon.ico" type="image/x-icon"/>
     <link rel="shortcut icon" href="/theme/images/favicon.ico" type="image/x-icon"/>
-    <meta charset="utf-8" />
-
-    <!-- XXX: re-add all of the ATOM feed things. -->
     {% endblock head %}
 </head>
 
 <body>
-    <div class="header-and-content">
-        <div class="header">
+    <main class="header-and-content">
+        <header class="header">
             {% block header %}
                 <h1>Please define a header block!</h1>
             {% endblock %}
-        </div>
+        </header>
 
         <div class="content">
             {% block content %}
             {% endblock %}
         </div>
-    </div>
+    </main>
 
-    <div class="footer">
+    <footer class="footer">
         <div class="footer-left">
             Read more:
             <ul>
@@ -74,12 +73,8 @@
         </div>
 
         <div class="footer-middle">
-            <a href="{{ SITEURL }}">
-                <h1>BQP</h1>
-            </a>
+            <a href="{{ SITEURL }}">{{ SITENAME }}</a>
         </div>
-
-        <div style="clear: both;"></div>
-    </div>
+    </footer>
 </body>
 </html>

@@ -1,14 +1,5 @@
-{% extends "base.html" %}
+{% extends "index.html" %}
 
 {% block header %}
     <h1>Archives</h1>
-{% endblock %}
-
-{% block content %}
-    <dl>
-    {% for article in dates %}
-        <dt>{{ article.locale_date }}</dt>
-        <dd><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></dd>
-    {% endfor %}
-    </dl>
 {% endblock %}

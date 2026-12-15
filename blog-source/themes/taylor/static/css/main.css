@@ -1,72 +1,48 @@
-
-/* Imports. */
 @import url("pygment.css");
-@import url("https://fonts.googleapis.com/css?family=Roboto");
 @import url("https://fonts.googleapis.com/css?family=Playfair+Display");
 @import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700,400italic");
 
-/* Get rid of the default padding around the edges of the page. */
-html, body {
-    margin: 0;
-    padding: 0;
-}
-
 body {
+    margin: 0;
+    padding: clamp(12px, 4vw, 48px) clamp(8px, 2.5vw, 24px);
+    overflow-wrap: anywhere;
     font-family: 'Source Sans Pro', "Helvetica Neue", Helvetica, Arial, sans-serif;
-    /* This is the background the inner header-and-content box rests on. */
-    background-image: url('../images/worn-graph-paper-background.jpg');
-    background-attachment: fixed;
-    background-color: #EEEEEE;
+    background: #eee url('../images/worn-graph-paper-background.jpg') fixed;
 }
 
-a {
-    /* Blue links are ugly. */
-    color: #000000;
+a, a:visited {
+    color: #000;
 }
 
-a:visited {
-    /* Maybe this is breaking the Web too much...
-     *      TODO: In the future, define this to be a color that works. */
-    color: #000000;
+a:focus-visible {
+    outline: 2px solid #23618a;
+    outline-offset: 4px;
 }
 
-/* A global div containing both the header and content global divs. */
-.header-and-content {
-    width: 700px;
+.header-and-content, .footer {
+    max-width: 700px;
     margin: 0 auto;
-    margin-top: 60px;
-
-    padding-left: 80px;
-    padding-right: 80px;
+    padding-inline: clamp(18px, 10vw - 24px, 80px);
     background-color: white;
     border-radius: 5px;
-    border-top: solid 1px #CCCCCC;
-    border-left: solid 1px #CCCCCC;
-    border: solid 1px #CCCCCC;
-    /* box-shadow: 2px 2px 2px #888888; */
-    margin-bottom: 40px;
+    border: 1px solid #cdd3d8;
+    box-shadow: 0 3px 12px #22394c0a;
 }
 
-/* The global header div. In articles, it includes the title and image. */
+.header-and-content {
+    display: flow-root;
+    margin-bottom: clamp(16px, 4vw, 40px);
+}
+
 .header {
     text-align: center;
-    padding: 0;
-    margin: 0;
+    text-wrap: balance;
 }
 
-/* Inside .header, only exists in articles. */
-.article-header {
-    padding-top: 20px;
-    padding-bottom: 10px;
-}
-
-/* The global content div. In articles, it includes the body and comments. */
 .content {
-    width: 700px;
-    margin: 0 auto;
     font-size: 18px;
-    line-height: 1.6em;
-    color: #333333;
+    line-height: 1.6;
+    color: #333;
     padding-bottom: 10px;
 }
 
@@ -74,131 +50,186 @@ h1, h2, h3, h4, h5, h6 {
     color: black;
 }
 
-.content img {
-    max-width: 600px;
-    display: block;
-    margin: 0 auto;
+.masthead, .year h2, .article-title, .footer-middle {
+    font-family: 'Playfair Display', Georgia, serif;
 }
 
-/* The global footer div. */
-.footer {
-    width: 700px;
-    margin: 0 auto;
-    padding-top: 20px;
-    padding-bottom: 20px;
-    margin-bottom: 80px;
-
-    padding-left: 80px;
-    padding-right: 80px;
-    background-color: white;
-    border-radius: 5px;
-    border-top: solid 1px #CCCCCC;
-    border-left: solid 1px #CCCCCC;
-    border: solid 1px #CCCCCC;
+.masthead {
+    margin: clamp(28px, 5vw, 48px) 0 0;
+    font-size: clamp(3rem, 7vw, 4rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.035em;
 }
 
-/* Categories section of the footer. */
-.footer-left {
-    float: left;
+.byline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 14px 0 0;
+    font-size: 0.875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #47596a;
 }
 
-/* Website links section of the footer. */
-.footer-right {
-    float: right;
+.byline::before, .byline::after {
+    content: "";
+    width: 32px;
+    border-top: 1px solid #a6b6c1;
 }
 
-/* Middle "BQP" section of the footer. */
-.footer-middle {
-    text-align: center;
+.year {
+    margin-block: clamp(22px, 3vw, 30px);
 }
 
-.footer-middle a {
-    color: #000000;
-    text-decoration: none;
+.year h2 {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 6px;
+    font-size: 1.5rem;
+    font-weight: 400;
+    font-variant-numeric: lining-nums;
 }
 
-.footer-middle a:visited {
-    color: #000000;
+.year h2::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid #d5dde2;
 }
 
-/* The article title h1. */
-.article-title {
-    padding: 0;
+.year ul {
     margin: 0;
-    font-family: 'Playfair Display', serif;
+    padding: 0;
+    list-style: none;
 }
 
-.article-title a {
-    color: #000000;
+.year li {
+    display: grid;
+    grid-template-columns: clamp(4.25rem, 11vw, 6rem) 1fr;
+    align-items: baseline;
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+.year time {
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    color: #596b79;
+    white-space: nowrap;
+}
+
+.year a {
+    padding-block: 8px;
+    color: #17212a;
+    text-wrap: balance;
+    text-decoration-color: #bbc9d2;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.19em;
+}
+
+.year a:visited {
+    color: #574965;
+}
+
+.year a:hover, .year a:focus-visible {
+    color: #165984;
+    text-decoration-color: currentColor;
+}
+
+.footer {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 24px;
+    padding-block: 24px;
+    line-height: 1.6;
+}
+
+.footer-right {
+    justify-self: end;
+}
+
+.footer-middle {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 2rem;
+}
+
+.footer-middle a, .article-title a, .article-metadata a {
     text-decoration: none;
 }
 
-.article-title a:visited {
-    color: #000000;
+@media (max-width: 640px) {
+    .year li {
+        font-size: 1.125rem;
+    }
+
+    .footer {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-middle {
+        grid-column: 1;
+        text-align: center;
+    }
+
+    .footer-right {
+        justify-self: start;
+    }
+
+    .footer ul {
+        margin: 0.5em 0;
+        padding-left: 1.25em;
+    }
+
+    .footer li {
+        padding-block: 4px;
+    }
 }
 
-/* The article img (may not be present always). */
+.article-header {
+    padding-top: 20px;
+    padding-bottom: 10px;
+}
+
+.article-title {
+    margin: 0;
+}
+
 .article-image {
-    /* box-shadow: 2px 2px 2px #888888; */
+    max-width: 100%;
     margin-top: 20px;
     border-radius: 5px;
 }
 
-/* A div with the date, author, and category. */
+.content img {
+    max-width: min(600px, 100%);
+    display: block;
+    margin: 0 auto;
+}
+
 .article-metadata {
     font-size: 10pt;
-    color: #555555;
+    color: #555;
     text-align: right;
 }
 
-.article-metadata a {
-    color: #000000;
-    text-decoration: none;
-}
-
-.article-metadata a:visited {
-    color: #000000;
-}
-
-.entry-title {
-    font-size: 14pt;
-}
-
-.entry-title a {
-    color: #000000;
-}
-
-.entry-title a:visited {
-    color: #000000;
-}
-
-.entry-content {
-    font-style: italic;
-    color: #555555;
-    padding-left: 20px;
-    padding-right: 20px;
-}
-
-/* Markdown things. */
-
-/* Code blocks. */
 .highlight {
+    overflow-x: auto;
     font-family: "Courier New", Courier, monospace;
     line-height: normal;
     background-color: #e5f8ff;
-    padding: 10px;
-    padding-left: 20px;
+    padding: 10px 10px 10px 20px;
 }
 
-/* Backtick code. */
 code {
     font-family: "Courier New", Courier, monospace;
     background-color: rgba(0, 0, 0, 0.04);
-    margin: 0px;
-    padding: 0.2em 0px;
+    padding: 0.2em 0;
 }
 
-/* Block quotes. */
 blockquote {
     line-height: normal;
 }
@@ -209,10 +240,8 @@ blockquote {
 
 .toc {
     display: table;
-    width: auto;
 }
 
-/* TOC heading in bold */
 .toc .toctitle {
     font-weight: bold;
 }

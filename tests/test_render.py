@@ -41,7 +41,22 @@ class RenderTests(unittest.TestCase):
         self.assertIn("var disqus_url = 'https://bqp.io/qip-2016-conference.html';", published)
 
         for site, base in ((preview, "."), (www, "https://bqp.io")):
-            self.assertIn(f'<a href="{base}/seven.html">Seven</a>', (site / "index.html").read_text())
+            index = (site / "index.html").read_text()
+            self.assertIn('<h1 class="masthead">BQP</h1>', index)
+            self.assertIn('<p class="byline">Taylor Hornby</p>', index)
+            self.assertIn(f'<a href="{base}/seven.html">Seven</a>', index)
+            for listing in (index, (site / "archives.html").read_text()):
+                self.assertEqual(listing.count("<h2>2017</h2>"), 1)
+                self.assertLess(listing.index("<h2>2021</h2>"), listing.index("<h2>2017</h2>"))
+                year = listing.split("<h2>2017</h2>")[1].split("</section>")[0]
+                self.assertLess(
+                    year.index('<time datetime="2017-03-09">Mar 09</time>'),
+                    year.index('<time datetime="2017-01-13">Jan 13</time>'),
+                )
+            philosophy = (site / "category/philosophy.html").read_text()
+            self.assertIn('<time datetime="2021-06-04">Jun 04</time>', philosophy)
+            self.assertNotIn("qip-2016-conference.html", philosophy)
+            self.assertNotIn('class="masthead"', philosophy)
             seven = (site / "seven.html").read_text()
             self.assertIn("<center>\n***\n</center>", seven)
             for symbol in ("alpha", "beta", "0", "1", "2"):
@@ -50,7 +65,9 @@ class RenderTests(unittest.TestCase):
                 self.assertTrue((site / image).is_file())
             self.assertFalse((site / "drafts/music-production-what-i-wish-i-knew-sooner.html").exists())
             for page in site.rglob("*.html"):
-                self.assertNotIn("//defuse.ca/piwik/", page.read_text(), page)
+                html = page.read_text()
+                self.assertNotIn("//defuse.ca/piwik/", html, page)
+                self.assertIn('<meta name="viewport" content="width=device-width, initial-scale=1" />', html, page)
             for draft in ("markdown-render-test", "physics-perspective-on-loneliness"):
                 self.assertNotIn("disqus_thread", (site / "drafts" / f"{draft}.html").read_text())
             for prefix in ("index", "author/taylor-hornby"):
