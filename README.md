@@ -1,0 +1,29 @@
+# BQP
+
+Pelican builds the Markdown in `blog-source/content/` using the Taylor theme.
+The server serves the committed `www/` directory. It needs no Python packages.
+
+## Local setup
+
+From the repository root, using Python 3.14 and Bash, run
+
+```bash
+python3.14 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+In a new shell, repeat only the activation step. To update dependencies,
+install Pelican with its Markdown extra in a fresh environment, run
+`python -m pip check` and regenerate `requirements.txt` with `python -m pip freeze`.
+Review the resulting HTML changes before committing the update.
+
+## Publish
+
+Run `./render-publish.sh` from `blog-source/`. It rebuilds **all of `www/`**.
+Save any local edits there first. Drafts are public under `/drafts/` even
+though the article index omits them. Keep private notes outside `content/`.
+
+Review `git status` and `git diff`. Stage the source and corresponding generated
+files by name, including any new images or removed pages. Commit and push to
+`master`, then use the existing server deployment script to pull the changes.

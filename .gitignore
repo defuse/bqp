@@ -1,1 +1,6 @@
-blog-source/__pycache__/
+/.venv/
+__pycache__/
+*.py[cod]
+*.swp
+*.swo
+*.un~
