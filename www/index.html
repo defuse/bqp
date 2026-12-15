@@ -10,14 +10,14 @@
     <link rel="shortcut icon" href="/theme/images/favicon.ico" type="image/x-icon"/>
 </head>
 
-<body>
-    <main class="header-and-content">
-        <header class="header">
+<body id="top">
+    <div class="page">
+        <main>
+            <header class="header">
     <h1 class="masthead">BQP</h1>
     <p class="byline">Taylor Hornby</p>
-        </header>
-
-        <div class="content">
+            </header>
+            <div class="content">
 
     <section class="year">
         <h2>2021</h2>
@@ -108,71 +108,37 @@
         </ul>
     </section>
 
-        </div>
-    </main>
+            </div>
+        </main>
 
-    <footer class="footer">
-        <div class="footer-left">
-            Read more:
-            <ul>
-                    <li>
-                        <a href="https://bqp.io/category/book-reviews.html">Book Reviews</a>
-                    </li>
-                    <li>
-                        <a href="https://bqp.io/category/miscellaneous.html">Miscellaneous</a>
-                    </li>
-                    <li>
-                        <a href="https://bqp.io/category/philosophy.html">Philosophy</a>
-                    </li>
-                    <li>
-                        <a href="https://bqp.io/category/quantum.html">Quantum</a>
-                    </li>
-                    <li>
-                        <a href="https://bqp.io/category/security-and-cryptography.html">Security and Cryptography</a>
-                    </li>
-                    <li>
-                        <a href="https://bqp.io/category/software-engineering.html">Software Engineering</a>
-                    </li>
-            </ul>
-
-            <a href="https://bqp.io">List of All Articles</a>
-        </div>
-
-        <div class="footer-right">
-            <!-- XXX: add my twitter and github using image links -->
-            More from Taylor Hornby:
-            <ul>
-                <li>
-                    <a href="https://twitter.com/DefuseSec">
-                        Follow me on Twitter
-                    </a>
-                </li>
-                <li>
-                    <a href="https://defuse.ca/">
-                        Defuse Security
-                    </a>
-                </li>
-                <li>
-                    <a href="https://crackstation.net/">
-                        CrackStation
-                    </a>
-                </li>
-                <li>
-                    <a href="http://cryptofails.com/">
-                        Crypto Fails
-                    </a>
-                </li>
-                <li>
-                    <a href="https://z.cash/">
-                        Zcash
-                    </a>
-                </li>
-            </ul>
-        </div>
-
-        <div class="footer-middle">
-            <a href="https://bqp.io">BQP</a>
-        </div>
-    </footer>
+        <footer>
+            <nav class="site-links" aria-label="Site">
+                <a class="wordmark" href="https://bqp.io">BQP</a>
+                <a href="https://bqp.io">All articles</a>
+                <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+            </nav>
+            <nav aria-labelledby="topics">
+                <h2 id="topics">Topics</h2>
+                <ul>
+                    <li><a href="https://bqp.io/category/book-reviews.html">Book Reviews</a></li>
+                    <li><a href="https://bqp.io/category/miscellaneous.html">Miscellaneous</a></li>
+                    <li><a href="https://bqp.io/category/philosophy.html">Philosophy</a></li>
+                    <li><a href="https://bqp.io/category/quantum.html">Quantum</a></li>
+                    <li><a href="https://bqp.io/category/security-and-cryptography.html">Security and Cryptography</a></li>
+                    <li><a href="https://bqp.io/category/software-engineering.html">Software Engineering</a></li>
+                </ul>
+            </nav>
+            <nav aria-labelledby="elsewhere" class="elsewhere">
+                <h2 id="elsewhere">Elsewhere</h2>
+                <ul>
+                    <li><a href="https://twitter.com/DefuseSec">Twitter</a></li>
+                    <li><a href="https://defuse.ca/">Defuse Security</a></li>
+                    <li><a href="https://crackstation.net/">CrackStation</a></li>
+                    <li><a href="http://cryptofails.com/">Crypto Fails</a></li>
+                    <li><a href="https://z.cash/">Zcash</a></li>
+                </ul>
+            </nav>
+        </footer>
+    </div>
 </body>
 </html>

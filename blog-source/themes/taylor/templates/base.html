@@ -12,69 +12,42 @@
     {% endblock head %}
 </head>
 
-<body>
-    <main class="header-and-content">
-        <header class="header">
-            {% block header %}
-                <h1>Please define a header block!</h1>
-            {% endblock %}
-        </header>
+<body id="top">
+    <div class="page">
+        <main>
+            <header class="header">
+                {% block header %}{% endblock %}
+            </header>
+            <div class="content">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
 
-        <div class="content">
-            {% block content %}
-            {% endblock %}
-        </div>
-    </main>
-
-    <footer class="footer">
-        <div class="footer-left">
-            Read more:
-            <ul>
-                {% for cat, null in categories %}
-                    <li>
-                        <a href="{{ SITEURL }}/{{cat.url }}">{{ cat }}</a>
-                    </li>
+        <footer>
+            <nav class="site-links" aria-label="Site">
+                <a class="wordmark" href="{{ SITEURL }}">{{ SITENAME }}</a>
+                <a href="{{ SITEURL }}">All articles</a>
+                <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+            </nav>
+            <nav aria-labelledby="topics">
+                <h2 id="topics">Topics</h2>
+                <ul>
+                {% for category, articles in categories %}
+                    <li><a href="{{ SITEURL }}/{{ category.url }}">{{ category }}</a></li>
                 {% endfor %}
-            </ul>
-
-            <a href="{{ SITEURL }}">List of All Articles</a>
-        </div>
-
-        <div class="footer-right">
-            <!-- XXX: add my twitter and github using image links -->
-            More from Taylor Hornby:
-            <ul>
-                <li>
-                    <a href="https://twitter.com/DefuseSec">
-                        Follow me on Twitter
-                    </a>
-                </li>
-                <li>
-                    <a href="https://defuse.ca/">
-                        Defuse Security
-                    </a>
-                </li>
-                <li>
-                    <a href="https://crackstation.net/">
-                        CrackStation
-                    </a>
-                </li>
-                <li>
-                    <a href="http://cryptofails.com/">
-                        Crypto Fails
-                    </a>
-                </li>
-                <li>
-                    <a href="https://z.cash/">
-                        Zcash
-                    </a>
-                </li>
-            </ul>
-        </div>
-
-        <div class="footer-middle">
-            <a href="{{ SITEURL }}">{{ SITENAME }}</a>
-        </div>
-    </footer>
+                </ul>
+            </nav>
+            <nav aria-labelledby="elsewhere" class="elsewhere">
+                <h2 id="elsewhere">Elsewhere</h2>
+                <ul>
+                    <li><a href="https://twitter.com/DefuseSec">Twitter</a></li>
+                    <li><a href="https://defuse.ca/">Defuse Security</a></li>
+                    <li><a href="https://crackstation.net/">CrackStation</a></li>
+                    <li><a href="http://cryptofails.com/">Crypto Fails</a></li>
+                    <li><a href="https://z.cash/">Zcash</a></li>
+                </ul>
+            </nav>
+        </footer>
+    </div>
 </body>
 </html>

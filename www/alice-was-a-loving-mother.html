@@ -12,19 +12,24 @@
 
 </head>
 
-<body>
-    <main class="header-and-content">
-        <header class="header">
-    <div class="article-header">
+<body id="top">
+    <div class="page">
+        <main>
+            <header class="header">
+    <a class="back-link" href="https://bqp.io"><span aria-hidden="true">←</span> All articles</a>
     <h1 class="article-title">
         <a href="https://bqp.io/alice-was-a-loving-mother.html" rel="bookmark"
             title="Permalink to Alice was a Loving Mother">Alice was a Loving Mother</a>
     </h1>
-
+    <div class="article-metadata">
+        <time datetime="2016-12-04">December 4, 2016</time>
+        <span>
+                <a href="https://bqp.io/author/taylor-hornby.html">Taylor Hornby</a>
+        </span>
+            <a href="https://bqp.io/category/philosophy.html">Philosophy</a>
     </div>
-        </header>
-
-        <div class="content">
+            </header>
+            <div class="content">
     <div class="article-text">
         <p>Alice was a loving mother who read her child a bedtime story every night.
 Tonight, with her son tucked snugly in bed, she began reading, "Alice was
@@ -39,21 +44,6 @@ a loud noi--" she was interrupted again by a loud noise downtairs.</p>
 <p>Frustrated by the incessant distractions, she decided that a much shorter story
 would suffice for tonight.</p>
     </div>
-
-    <div class="article-metadata">
-        Sunday, December 04, 2016.
-        <!-- XXX: article might have zero authors! -->
-        By
-            <a href="https://bqp.io/author/taylor-hornby.html">Taylor Hornby</a>
-        <!-- XXX: article might have no category?! -->
-        In
-        <a href="https://bqp.io/category/philosophy.html">Philosophy</a>.
-    </div>
-    <!--
-        XXX: UNIMPLEMENTED TRANSLATIONS
-        
-    -->
-
 
         <div class="comments">
             <h2>Comments</h2>
@@ -72,71 +62,37 @@ would suffice for tonight.</p>
                 Please enable JavaScript to view the comments.
             </noscript>
         </div>
-        </div>
-    </main>
+            </div>
+        </main>
 
-    <footer class="footer">
-        <div class="footer-left">
-            Read more:
-            <ul>
-                    <li>
-                        <a href="https://bqp.io/category/book-reviews.html">Book Reviews</a>
-                    </li>
-                    <li>
-                        <a href="https://bqp.io/category/miscellaneous.html">Miscellaneous</a>
-                    </li>
-                    <li>
-                        <a href="https://bqp.io/category/philosophy.html">Philosophy</a>
-                    </li>
-                    <li>
-                        <a href="https://bqp.io/category/quantum.html">Quantum</a>
-                    </li>
-                    <li>
-                        <a href="https://bqp.io/category/security-and-cryptography.html">Security and Cryptography</a>
-                    </li>
-                    <li>
-                        <a href="https://bqp.io/category/software-engineering.html">Software Engineering</a>
-                    </li>
-            </ul>
-
-            <a href="https://bqp.io">List of All Articles</a>
-        </div>
-
-        <div class="footer-right">
-            <!-- XXX: add my twitter and github using image links -->
-            More from Taylor Hornby:
-            <ul>
-                <li>
-                    <a href="https://twitter.com/DefuseSec">
-                        Follow me on Twitter
-                    </a>
-                </li>
-                <li>
-                    <a href="https://defuse.ca/">
-                        Defuse Security
-                    </a>
-                </li>
-                <li>
-                    <a href="https://crackstation.net/">
-                        CrackStation
-                    </a>
-                </li>
-                <li>
-                    <a href="http://cryptofails.com/">
-                        Crypto Fails
-                    </a>
-                </li>
-                <li>
-                    <a href="https://z.cash/">
-                        Zcash
-                    </a>
-                </li>
-            </ul>
-        </div>
-
-        <div class="footer-middle">
-            <a href="https://bqp.io">BQP</a>
-        </div>
-    </footer>
+        <footer>
+            <nav class="site-links" aria-label="Site">
+                <a class="wordmark" href="https://bqp.io">BQP</a>
+                <a href="https://bqp.io">All articles</a>
+                <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+            </nav>
+            <nav aria-labelledby="topics">
+                <h2 id="topics">Topics</h2>
+                <ul>
+                    <li><a href="https://bqp.io/category/book-reviews.html">Book Reviews</a></li>
+                    <li><a href="https://bqp.io/category/miscellaneous.html">Miscellaneous</a></li>
+                    <li><a href="https://bqp.io/category/philosophy.html">Philosophy</a></li>
+                    <li><a href="https://bqp.io/category/quantum.html">Quantum</a></li>
+                    <li><a href="https://bqp.io/category/security-and-cryptography.html">Security and Cryptography</a></li>
+                    <li><a href="https://bqp.io/category/software-engineering.html">Software Engineering</a></li>
+                </ul>
+            </nav>
+            <nav aria-labelledby="elsewhere" class="elsewhere">
+                <h2 id="elsewhere">Elsewhere</h2>
+                <ul>
+                    <li><a href="https://twitter.com/DefuseSec">Twitter</a></li>
+                    <li><a href="https://defuse.ca/">Defuse Security</a></li>
+                    <li><a href="https://crackstation.net/">CrackStation</a></li>
+                    <li><a href="http://cryptofails.com/">Crypto Fails</a></li>
+                    <li><a href="https://z.cash/">Zcash</a></li>
+                </ul>
+            </nav>
+        </footer>
+    </div>
 </body>
 </html>

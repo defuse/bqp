@@ -58,6 +58,13 @@ class RenderTests(unittest.TestCase):
             self.assertNotIn("qip-2016-conference.html", philosophy)
             self.assertNotIn('class="masthead"', philosophy)
             seven = (site / "seven.html").read_text()
+            header = seven.split("</header>")[0]
+            self.assertIn(f'<a class="back-link" href="{base}">', header)
+            self.assertIn('<time datetime="2021-06-04">June 4, 2021</time>', header)
+            self.assertIn(f'<a href="{base}/author/taylor-hornby.html">Taylor Hornby</a>', header)
+            self.assertIn(f'<a href="{base}/category/philosophy.html">Philosophy</a>', header)
+            self.assertLess(header.index('class="article-title"'), header.index("<time "))
+            self.assertLess(header.index("<time "), header.index('class="article-image"'))
             self.assertIn("<center>\n***\n</center>", seven)
             for symbol in ("alpha", "beta", "0", "1", "2"):
                 image = f"images/seven/Seven-TM{symbol}.png"
@@ -68,6 +75,17 @@ class RenderTests(unittest.TestCase):
                 html = page.read_text()
                 self.assertNotIn("//defuse.ca/piwik/", html, page)
                 self.assertIn('<meta name="viewport" content="width=device-width, initial-scale=1" />', html, page)
+                self.assertIn('<body id="top">', html, page)
+                self.assertEqual(html.count("<footer>"), 1, page)
+                footer = html.split("<footer>")[1].split("</footer>")[0]
+                self.assertIn('href="#top"', footer, page)
+                home = ".." if site == preview and page.parent != site else base
+                self.assertIn(f'<a href="{home}">All articles</a>', footer, page)
+                for category in (site / "category").glob("*.html"):
+                    self.assertIn(f'href="{home}/category/{category.name}"', footer, page)
+            draft = (site / "drafts/markdown-render-test.html").read_text()
+            self.assertIn("<span>Never Published</span>", draft)
+            self.assertNotIn("category/never-published.html", draft)
             for draft in ("markdown-render-test", "physics-perspective-on-loneliness"):
                 self.assertNotIn("disqus_thread", (site / "drafts" / f"{draft}.html").read_text())
             for prefix in ("index", "author/taylor-hornby"):

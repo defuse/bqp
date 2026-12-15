@@ -14,40 +14,33 @@
 {% endblock %}
 
 {% block header %}
-    <div class="article-header">
+    <a class="back-link" href="{{ SITEURL }}"><span aria-hidden="true">←</span> All articles</a>
     <h1 class="article-title">
         <a href="{{ SITEURL }}/{{ article.url }}" rel="bookmark"
             title="Permalink to {{ article.title|striptags }}">{{ article.title }}</a>
     </h1>
-
+    <div class="article-metadata">
+        <time datetime="{{ article.date.date().isoformat() }}">{{ article.date.strftime('%B') }} {{ article.date.day }}, {{ article.date.year }}</time>
+        <span>
+            {% for author in article.authors %}
+                <a href="{{ SITEURL }}/{{ author.url }}">{{ author }}</a>{{ ", " if not loop.last }}
+            {% endfor %}
+        </span>
+        {% if article.category in categories | map(attribute=0) %}
+            <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>
+        {% else %}
+            <span>{{ article.category }}</span>
+        {% endif %}
+    </div>
     {% if 'image' in article.metadata %}
         <img class="article-image" src="{{ SITEURL }}/{{ article.metadata['image'] }}" alt="" />
     {% endif %}
-    </div>
 {% endblock %}
 
 {% block content %}
     <div class="article-text">
         {{ article.content }}
     </div>
-
-    <div class="article-metadata">
-        {{ article.locale_date }}.
-        <!-- XXX: article might have zero authors! -->
-        By
-        {% for author in article.authors %}
-            <a href="{{ SITEURL }}/{{ author.url }}">{{ author }}</a>
-        {% endfor %}
-        <!-- XXX: article might have no category?! -->
-        In
-        <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>.
-    </div>
-    <!--
-        XXX: UNIMPLEMENTED TRANSLATIONS
-        {% import 'translations.html' as translations with context %}
-        {{ translations.translations_for(article) }}
-    -->
-
 
     {% if DISQUS_SITENAME and SITEURL and article.status != "draft" %}
         <div class="comments">

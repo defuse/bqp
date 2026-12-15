@@ -12,20 +12,25 @@
 
 </head>
 
-<body>
-    <main class="header-and-content">
-        <header class="header">
-    <div class="article-header">
+<body id="top">
+    <div class="page">
+        <main>
+            <header class="header">
+    <a class="back-link" href="https://bqp.io"><span aria-hidden="true">←</span> All articles</a>
     <h1 class="article-title">
         <a href="https://bqp.io/review-our-mathematical-universe.html" rel="bookmark"
             title="Permalink to Book Review: Our Mathematical Universe">Book Review: Our Mathematical Universe</a>
     </h1>
-
-        <img class="article-image" src="https://bqp.io/images/planck-cmb.jpg" alt="" />
+    <div class="article-metadata">
+        <time datetime="2015-11-19">November 19, 2015</time>
+        <span>
+                <a href="https://bqp.io/author/taylor-hornby.html">Taylor Hornby</a>
+        </span>
+            <a href="https://bqp.io/category/book-reviews.html">Book Reviews</a>
     </div>
-        </header>
-
-        <div class="content">
+        <img class="article-image" src="https://bqp.io/images/planck-cmb.jpg" alt="" />
+            </header>
+            <div class="content">
     <div class="article-text">
         <p>The first book I ever read was "Godel, Escher, Bach: An Eternal Golden Braid"
 (GEB) by Douglas Hofstadter. Of course it's not <em>really</em> the first book I ever
@@ -140,21 +145,6 @@ stomach, you can think of it as hard science fiction, and you'll enjoy it just
 as much.</p>
     </div>
 
-    <div class="article-metadata">
-        Thursday, November 19, 2015.
-        <!-- XXX: article might have zero authors! -->
-        By
-            <a href="https://bqp.io/author/taylor-hornby.html">Taylor Hornby</a>
-        <!-- XXX: article might have no category?! -->
-        In
-        <a href="https://bqp.io/category/book-reviews.html">Book Reviews</a>.
-    </div>
-    <!--
-        XXX: UNIMPLEMENTED TRANSLATIONS
-        
-    -->
-
-
         <div class="comments">
             <h2>Comments</h2>
             <div id="disqus_thread"></div>
@@ -172,71 +162,37 @@ as much.</p>
                 Please enable JavaScript to view the comments.
             </noscript>
         </div>
-        </div>
-    </main>
+            </div>
+        </main>
 
-    <footer class="footer">
-        <div class="footer-left">
-            Read more:
-            <ul>
-                    <li>
-                        <a href="https://bqp.io/category/book-reviews.html">Book Reviews</a>
-                    </li>
-                    <li>
-                        <a href="https://bqp.io/category/miscellaneous.html">Miscellaneous</a>
-                    </li>
-                    <li>
-                        <a href="https://bqp.io/category/philosophy.html">Philosophy</a>
-                    </li>
-                    <li>
-                        <a href="https://bqp.io/category/quantum.html">Quantum</a>
-                    </li>
-                    <li>
-                        <a href="https://bqp.io/category/security-and-cryptography.html">Security and Cryptography</a>
-                    </li>
-                    <li>
-                        <a href="https://bqp.io/category/software-engineering.html">Software Engineering</a>
-                    </li>
-            </ul>
-
-            <a href="https://bqp.io">List of All Articles</a>
-        </div>
-
-        <div class="footer-right">
-            <!-- XXX: add my twitter and github using image links -->
-            More from Taylor Hornby:
-            <ul>
-                <li>
-                    <a href="https://twitter.com/DefuseSec">
-                        Follow me on Twitter
-                    </a>
-                </li>
-                <li>
-                    <a href="https://defuse.ca/">
-                        Defuse Security
-                    </a>
-                </li>
-                <li>
-                    <a href="https://crackstation.net/">
-                        CrackStation
-                    </a>
-                </li>
-                <li>
-                    <a href="http://cryptofails.com/">
-                        Crypto Fails
-                    </a>
-                </li>
-                <li>
-                    <a href="https://z.cash/">
-                        Zcash
-                    </a>
-                </li>
-            </ul>
-        </div>
-
-        <div class="footer-middle">
-            <a href="https://bqp.io">BQP</a>
-        </div>
-    </footer>
+        <footer>
+            <nav class="site-links" aria-label="Site">
+                <a class="wordmark" href="https://bqp.io">BQP</a>
+                <a href="https://bqp.io">All articles</a>
+                <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+            </nav>
+            <nav aria-labelledby="topics">
+                <h2 id="topics">Topics</h2>
+                <ul>
+                    <li><a href="https://bqp.io/category/book-reviews.html">Book Reviews</a></li>
+                    <li><a href="https://bqp.io/category/miscellaneous.html">Miscellaneous</a></li>
+                    <li><a href="https://bqp.io/category/philosophy.html">Philosophy</a></li>
+                    <li><a href="https://bqp.io/category/quantum.html">Quantum</a></li>
+                    <li><a href="https://bqp.io/category/security-and-cryptography.html">Security and Cryptography</a></li>
+                    <li><a href="https://bqp.io/category/software-engineering.html">Software Engineering</a></li>
+                </ul>
+            </nav>
+            <nav aria-labelledby="elsewhere" class="elsewhere">
+                <h2 id="elsewhere">Elsewhere</h2>
+                <ul>
+                    <li><a href="https://twitter.com/DefuseSec">Twitter</a></li>
+                    <li><a href="https://defuse.ca/">Defuse Security</a></li>
+                    <li><a href="https://crackstation.net/">CrackStation</a></li>
+                    <li><a href="http://cryptofails.com/">Crypto Fails</a></li>
+                    <li><a href="https://z.cash/">Zcash</a></li>
+                </ul>
+            </nav>
+        </footer>
+    </div>
 </body>
 </html>
