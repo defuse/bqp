@@ -4,31 +4,14 @@
 
 :root {
     color-scheme: light dark;
-    --paper: #fff;
-    --ink: #161e26;
-    --text: #30373d;
-    --muted: #526575;
-    --rule: #d5dde2;
-    --underline: #aebeca;
-    --accent: #165984;
-    --visited: #574965;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --paper: #22272d;
-        --ink: #f4f1ea;
-        --text: #dce0e3;
-        --muted: #a9bbc8;
-        --rule: #444e58;
-        --underline: #697e8d;
-        --accent: #98d5ff;
-        --visited: #d4bfdf;
-    }
-
-    body {
-        background-blend-mode: exclusion;
-    }
+    --paper: light-dark(#fff, #22272d);
+    --ink: light-dark(#161e26, #f4f1ea);
+    --text: light-dark(#30373d, #dce0e3);
+    --muted: light-dark(#526575, #a9bbc8);
+    --rule: light-dark(#d5dde2, #444e58);
+    --underline: light-dark(#aebeca, #697e8d);
+    --accent: light-dark(#165984, #98d5ff);
+    --visited: light-dark(#574965, #d4bfdf);
 }
 
 body {
@@ -37,7 +20,9 @@ body {
     overflow-wrap: anywhere;
     font-family: 'Source Sans Pro', "Helvetica Neue", Helvetica, Arial, sans-serif;
     color: var(--text);
-    background-color: #f4f1ee;
+    /* Exclusion with black leaves the original paper texture unchanged. */
+    background-color: light-dark(#000, #f4f1ee);
+    background-blend-mode: exclusion;
     background-image: url('../images/worn-graph-paper-background.jpg');
     background-attachment: fixed;
 }
@@ -204,6 +189,59 @@ footer a:is(:hover, :focus-visible) {
     align-items: flex-start;
 }
 
+.theme-picker:not([hidden]) {
+    display: flex;
+    margin-top: auto;
+    margin-bottom: 4px;
+    padding: 3px;
+    border: 1px solid var(--rule);
+    border-radius: 2rem;
+}
+
+.theme-picker label {
+    display: grid;
+    place-items: center;
+    position: relative;
+    width: 40px;
+    height: 36px;
+    border-radius: 2rem;
+    cursor: pointer;
+    color: var(--muted);
+}
+
+.theme-picker input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.theme-picker label:hover {
+    color: var(--accent);
+}
+
+.theme-picker label:has(:checked) {
+    background-color: var(--ink);
+    color: var(--paper);
+}
+
+.theme-picker label:has(:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.theme-picker svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 .wordmark {
     font-size: 2rem;
     line-height: 1;
@@ -234,6 +272,10 @@ footer a:is(:hover, :focus-visible) {
         align-items: center;
         flex-wrap: wrap;
         gap: 6px 16px;
+    }
+
+    .theme-picker:not([hidden]) {
+        margin: 6px 0 0 auto;
     }
 
     footer a {

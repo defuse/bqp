@@ -41,6 +41,10 @@ class RenderTests(unittest.TestCase):
         self.assertIn("var disqus_url = 'https://bqp.io/qip-2016-conference.html';", published)
 
         for site, base in ((preview, "."), (www, "https://bqp.io")):
+            self.assertEqual(
+                (site / "theme/theme.js").read_bytes(),
+                (self.source / "themes/taylor/static/theme.js").read_bytes(),
+            )
             index = (site / "index.html").read_text()
             self.assertIn('<h1 class="masthead">BQP</h1>', index)
             self.assertIn('<p class="byline">Taylor Hornby</p>', index)
@@ -81,6 +85,13 @@ class RenderTests(unittest.TestCase):
                 self.assertIn('href="#top"', footer, page)
                 home = ".." if site == preview and page.parent != site else base
                 self.assertIn(f'<a href="{home}">All articles</a>', footer, page)
+                script = f'<script src="{home}/theme/theme.js"></script>'
+                self.assertLess(html.index(script), html.index('<link rel="stylesheet"'), page)
+                self.assertLess(footer.index('href="#top"'), footer.index('class="theme-picker"'), page)
+                self.assertIn('role="radiogroup" aria-label="Color theme" hidden', footer, page)
+                for mode, label in (("light", "Day mode"), ("dark", "Night mode"), ("system", "Use system theme")):
+                    radio = f'type="radio" name="theme" value="{mode}" aria-label="{label}"'
+                    self.assertEqual(footer.count(radio), 1, page)
                 for category in (site / "category").glob("*.html"):
                     self.assertIn(f'href="{home}/category/{category.name}"', footer, page)
             draft = (site / "drafts/markdown-render-test.html").read_text()
