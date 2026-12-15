@@ -21,6 +21,14 @@
   Keep Disqus on published articles.
 - Keep build instructions in `README.md`. Avoid extra infrastructure for this blog.
 
+## Design review
+
+- Start on `design/responsive-index` with the responsive layout and homepage.
+  Keep the graph paper, white page, existing typefaces and single article
+  list. Use a BQP masthead, the author's name, year headings and short dates.
+- Review this first pass on the local server before changing article
+  presentation, redesigning the footer or adding an optional dark mode.
+
 ## Working agreements
 
 - Flag problems directly. Stop and ask about damaged prompts, conflicting
