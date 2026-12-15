@@ -6,6 +6,11 @@
   permalinks and Disqus identifiers. Ask before changing public URLs or behavior.
 - Commit the generated production site in `www/`. The server checks out
   `master` and pulls with `--ff-only`. Keep the server script unchanged.
+- Check both `origin/master` and `github/master` before updating the site.
+  Use the GitHub history through `4bf6797` as the base for the maintenance
+  work. It includes Seven, its illustrations and article heading anchors.
+- Keep the music production draft in `blog-source/` alongside the other
+  unpublished drafts. Files there stay out of both builds.
 - Keep both existing draft URLs published for now. The drafts directory
   is public. Remove the six duplicate numbered index and author pages
   (numbers 2 through 4). Keep the unnumbered pages.
