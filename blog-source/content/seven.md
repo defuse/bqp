@@ -46,14 +46,14 @@ something like,
 You open the cabinet’s creaky door to find some parchment, heavily worn, with an
 even stranger symbol drawn on it,
 
-![Strange Symbol]({filename}/images/seven/Seven-TMalpha.png)
+![Strange Symbol]({static}/images/seven/Seven-TMalpha.png)
 
 Above this symbol is a number, “107”, written in the very same typeface as the
 numbers on the main doors. You open an adjacent cabinet, the one to the right
 labeled ♆, which is much less worn—only the eighth cabinet seems to be
 worn—to find more parchment. This time, the parchment reads,
 
-![Strange Symbol]({filename}/images/seven/Seven-TMbeta.png)
+![Strange Symbol]({static}/images/seven/Seven-TMbeta.png)
 
 You can’t make sense of what the symbol means, but it has above it the same
 number again, 107. You open a few more cabinets nearby, the ones labeled ♃, ♄,
@@ -70,7 +70,7 @@ blackness descends down the hallway. The far-off distance begins to dim as you
 head towards door 107.
 
 <center>
-\*\*\*
+***
 </center>
 
 Some moments later, you arrive at door 107. You swing the door open to reveal
@@ -82,15 +82,15 @@ doors are all of the *same* strange form that you found on the parchment in room
 seven! The first cabinet to your left reads,
 
 
-![Strange Symbol]({filename}/images/seven/Seven-TM0.png)
+![Strange Symbol]({static}/images/seven/Seven-TM0.png)
 
 And the second,
 
-![Strange Symbol]({filename}/images/seven/Seven-TM1.png)
+![Strange Symbol]({static}/images/seven/Seven-TM1.png)
 
 And the fifth,
 
-![Strange Symbol]({filename}/images/seven/Seven-TM2.png)
+![Strange Symbol]({static}/images/seven/Seven-TM2.png)
 
 Once again, the cabinets’ symbols grow in apparent complexity the further down
 the hallway you go, but shrinking so that they never take up more space. “I must

@@ -9,7 +9,7 @@ quantum information processing. It started out as two days of turorial sessions
 at the University of Calgary and then moved to the main venue in the beautiful
 Banff, Alberta:
 
-![QIP 2016 Venue in Banff]({filename}/images/qip2016.jpg)
+![QIP 2016 Venue in Banff]({static}/images/qip2016.jpg)
 
 Even though my background is in information security and cryptography, it's one
 of my life goals to understand how nature works. So I've applied to grad school

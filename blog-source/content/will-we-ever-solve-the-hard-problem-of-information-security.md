@@ -24,7 +24,7 @@ status quo forever?
 Two visions of the future
 -------------------------
 
-![Two visions of the future]({filename}/images/dartboard/visions.jpg)
+![Two visions of the future]({static}/images/dartboard/visions.jpg)
 
 I have two extreme visions of the future, and there's a spectrum of possible
 futures that lie in between the two. The first vision is that our dream comes
@@ -123,12 +123,12 @@ will be our dartboard. Behind the dartboard there's a backboard (full of
 nonsensical programs) to protect the wall from errant darts, but the developers'
 darts almost always land inside the circle:
 
-![Dartboard]({filename}/images/dartboard/dartboard-1.png)
+![Dartboard]({static}/images/dartboard/dartboard-1.png)
 
  The bull's eye of the dartboard contains the programs that are really
 correct and secure according to *F* and *S*:
 
-![Dartboard]({filename}/images/dartboard/dartboard-2.png)
+![Dartboard]({static}/images/dartboard/dartboard-2.png)
 
 The region around the bull's eye is partitioned into into three areas:
 
@@ -140,13 +140,13 @@ The region around the bull's eye is partitioned into into three areas:
 
 3. Programs that are neither secure nor implement the correct functionality.
 
-![Dartboard]({filename}/images/dartboard/dartboard-3.png)
+![Dartboard]({static}/images/dartboard/dartboard-3.png)
 
 Containing the bull's eye is the "circle of acceptance", which are all the
 programs that will pass QA's test and be deemed ready for production use. Of
 course, QA isn't perfect, so some incorrect and insecure programs slip in:
 
-![Dartboard]({filename}/images/dartboard/dartboard-4.png)
+![Dartboard]({static}/images/dartboard/dartboard-4.png)
 
 The act of software development consists of throwing a dart at the board, trying
 to hit the bull's eye. We're not *terrible* darts players, so programs near the
@@ -154,7 +154,7 @@ bull's eye (almost-secure and almost-correct programs) are more likely than ones
 far away from it. The probability distribution over where the dart lands might
 look something like this:
 
-![fat probability distribution]({filename}/images/dartboard/distribution-1.png)
+![fat probability distribution]({static}/images/dartboard/distribution-1.png)
 
 Today, most of our darts miss the bull's eye. What can we do to make more of our
 darts land in the bull's eye?
@@ -181,7 +181,7 @@ into SQL queries, and another approach is to use prepared statements in the Rust
 language. The latter's bull's eye will be easier to hit. There are lots of
 different design spaces and each one has a different sized bull's eye:
 
-![Dartboard]({filename}/images/dartboard/dartboard-5.png)
+![Dartboard]({static}/images/dartboard/dartboard-5.png)
 
 The problem with making the bull's eye bigger is that every developer has
 a comfort zone. They're better at working in some design spaces over others. It
@@ -209,7 +209,7 @@ better dart throwers boils down to recognizing when the bull's eye we're going
 for is small and investing massive amounts of time and money into making sure it
 gets hit:
 
-![skinny probability distribution]({filename}/images/dartboard/distribution-2.png)
+![skinny probability distribution]({static}/images/dartboard/distribution-2.png)
 
 The last way we can get better is a bit of a cheat: change the problem. We can
 talk to the users and convince them that their *F* and *S* are too hard, and if
