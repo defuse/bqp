@@ -12,8 +12,9 @@
 - Use a Python virtual environment, pinned requirements and the two render
   scripts in `blog-source/`. Keep previews separate from production and
   disable analytics and comments in previews.
-- Keep build instructions in `README.md`. Check external integrations before
-  proposing changes to them. Avoid extra infrastructure for this blog.
+- Remove the retired Piwik integration, including its fallback image.
+  Keep Disqus on published articles.
+- Keep build instructions in `README.md`. Avoid extra infrastructure for this blog.
 
 ## Working agreements
 
