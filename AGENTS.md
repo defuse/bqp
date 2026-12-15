@@ -1,0 +1,35 @@
+# Working on BQP
+
+## Project decisions
+
+- Keep this a small Pelican blog. Preserve the existing design, article text,
+  permalinks and Disqus identifiers. Ask before changing public URLs or behavior.
+- Commit the generated production site in `www/`. The server checks out
+  `master` and pulls with `--ff-only`. Keep the server script unchanged.
+- Use a Python virtual environment, pinned requirements and the two render
+  scripts in `blog-source/`. Keep previews separate from production and
+  disable analytics and comments in previews.
+- Keep build instructions in `README.md`. Check external integrations before
+  proposing changes to them. Avoid extra infrastructure for this blog.
+
+## Working agreements
+
+- Flag problems directly. Stop and ask about damaged prompts, conflicting
+  instructions or ambiguous design choices. Record new decisions here or in
+  the relevant spec and commit them before implementation.
+- Read each affected site before editing. Search by pattern but edit
+  deliberately. Reuse existing code and remove replacements in the same
+  change. Avoid speculative abstractions and unrelated cleanup.
+- Fail loudly. Use `set -euo pipefail` in Bash. Validate input at boundaries,
+  preserve invariants, and report specific errors. Keep data separate from
+  executable code. Use established dependencies and ask before adding
+  unfamiliar ones.
+- Ship tests with behavior changes. Exercise real success and failure cases,
+  compare exact results and check that tests detect regressions. Run bounded
+  checks before committing. Investigate failures with the user before
+  changing expectations. Inspect rendered output for visual changes.
+- Check Git status and stage explicit paths only. Protect existing local
+  edits, including generated files. Make one imperative commit per logical
+  change. Review the committed diff for security issues and report findings.
+- Report what was verified and leave final acceptance to the user. Do not
+  push or deploy without approval.
